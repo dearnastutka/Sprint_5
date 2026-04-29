@@ -1,0 +1,2 @@
+BASE_URL = "https://qa-desk.education-services.ru/"
+PASSWORD = 12345678

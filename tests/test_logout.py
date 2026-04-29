@@ -2,16 +2,16 @@ from locators import LoginPageLocators
 from locators import AfterRegistrationLocators
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
+from constants import BASE_URL, PASSWORD
 
 
 class TestLogOut:
 
-    def _registration_user(self, email, password, driver):
+    def _registration_user(self, email, driver):
 
         save_email = email
-        save_password = password
 
-        driver.get("https://qa-desk.education-services.ru/")
+        driver.get(BASE_URL)
 
         driver.find_element(*LoginPageLocators.BUTTON_SIGN_IN_SIGN_UP).click()
 
@@ -29,9 +29,9 @@ class TestLogOut:
             )
         )
         driver.find_element(*LoginPageLocators.INPUT_EMAIL).send_keys(save_email)
-        driver.find_element(*LoginPageLocators.INPUT_PASSWORD).send_keys(save_password)
+        driver.find_element(*LoginPageLocators.INPUT_PASSWORD).send_keys(PASSWORD)
         driver.find_element(*LoginPageLocators.INPUT_SUBMIT_PASSWORD).send_keys(
-            save_password
+            PASSWORD
         )
 
         driver.find_element(*LoginPageLocators.BUTTON_CREATE_ACCOUNT).click()
@@ -42,9 +42,9 @@ class TestLogOut:
             )
         )
 
-    def test_logout(self, email, password, driver):
+    def test_logout(self, email, driver):
 
-        self._registration_user(email, password, driver)
+        self._registration_user(email, driver)
 
         driver.find_element(*AfterRegistrationLocators.BUTTON_EXIT).click()
 

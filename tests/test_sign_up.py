@@ -3,13 +3,14 @@ from locators import AfterRegistrationLocators
 import random
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
+from constants import BASE_URL, PASSWORD
 
 
 class TestUserRegistration:
 
-    def _registration_user(self, email, password, driver):
+    def _registration_user(self, email, driver):
 
-        driver.get("https://qa-desk.education-services.ru/")
+        driver.get(BASE_URL)
 
         driver.find_element(*LoginPageLocators.BUTTON_SIGN_IN_SIGN_UP).click()
 
@@ -27,16 +28,16 @@ class TestUserRegistration:
             )
         )
         driver.find_element(*LoginPageLocators.INPUT_EMAIL).send_keys(email)
-        driver.find_element(*LoginPageLocators.INPUT_PASSWORD).send_keys(password)
+        driver.find_element(*LoginPageLocators.INPUT_PASSWORD).send_keys(PASSWORD)
         driver.find_element(*LoginPageLocators.INPUT_SUBMIT_PASSWORD).send_keys(
-            password
+            PASSWORD
         )
 
         driver.find_element(*LoginPageLocators.BUTTON_CREATE_ACCOUNT).click()
 
-    def test_user_registration(self, email, password, driver):
+    def test_user_registration(self, email, driver):
 
-        self._registration_user(email, password, driver)
+        self._registration_user(email, driver)
 
         WebDriverWait(driver, 10).until(
             expected_conditions.visibility_of_element_located(
@@ -52,7 +53,7 @@ class TestUserRegistration:
 
     def test_registration_with_invalid_email_format_should_show_error(self, driver):
 
-        driver.get("https://qa-desk.education-services.ru/")
+        driver.get(BASE_URL)
 
         driver.find_element(*LoginPageLocators.BUTTON_SIGN_IN_SIGN_UP).click()
 
@@ -106,11 +107,10 @@ class TestUserRegistration:
         assert driver.find_element(*LoginPageLocators.ERROR_TEXT).text == "Ошибка"
 
 
-    def test_registration_of_an_existing_user(self, email, password, driver):
+    def test_registration_of_an_existing_user(self, email, driver):
 
         save_email = email
-        save_password = password
-        self._registration_user(save_email, save_password, driver)
+        self._registration_user(save_email, driver)
 
         WebDriverWait(driver, 10).until(
             expected_conditions.visibility_of_element_located(
@@ -126,7 +126,7 @@ class TestUserRegistration:
             )
         )
 
-        self._registration_user(save_email, save_password, driver)
+        self._registration_user(save_email, driver)
 
         WebDriverWait(driver, 10).until(
             expected_conditions.visibility_of_element_located(
