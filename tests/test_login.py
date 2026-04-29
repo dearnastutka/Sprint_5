@@ -80,4 +80,3 @@ class TestLogIn:
         assert element.text == "User."
         assert driver.find_element(*AfterRegistrationLocators.VISIBLE_PROFILE_PHOTO)
 
-        driver.quit()

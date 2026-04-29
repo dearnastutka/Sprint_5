@@ -49,7 +49,6 @@ class TestUserRegistration:
         assert element.text == "User."
         assert driver.find_element(*AfterRegistrationLocators.VISIBLE_PROFILE_PHOTO)
 
-        driver.quit()
 
     def test_registration_with_invalid_email_format_should_show_error(self, driver):
 
@@ -106,7 +105,6 @@ class TestUserRegistration:
 
         assert driver.find_element(*LoginPageLocators.ERROR_TEXT).text == "Ошибка"
 
-        driver.quit()
 
     def test_registration_of_an_existing_user(self, email, password, driver):
 
@@ -159,4 +157,3 @@ class TestUserRegistration:
 
         assert driver.find_element(*LoginPageLocators.ERROR_TEXT).text == "Ошибка"
 
-        driver.quit()

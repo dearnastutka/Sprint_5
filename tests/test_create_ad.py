@@ -70,7 +70,6 @@ class TestCreateAd:
         assert "Чтобы разместить объявление, авторизуйтесь" in element.text
         assert driver.find_element(*AdLocators.MODAL_WINDOW)
 
-        driver.quit()
 
 
     def test_authorized_user_can_create_listing(self, email, password, driver):
@@ -157,4 +156,3 @@ class TestCreateAd:
             (driver.find_element(*AdLocators.ADS_CITY).text == 'Нижний Новгород') and \
             (driver.find_element(*AdLocators.ADS_PRICE).text == '250 ₽')
                 
-        driver.quit()

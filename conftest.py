@@ -18,4 +18,5 @@ def password():
 @pytest.fixture
 def driver():
     driver = webdriver.Chrome()
-    return driver
+    yield driver
+    driver.quit()

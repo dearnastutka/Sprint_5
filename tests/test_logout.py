@@ -58,4 +58,3 @@ class TestLogOut:
 
         assert not driver.find_elements(*AfterRegistrationLocators.VISIBLE_USERNAME)
 
-        driver.quit()
